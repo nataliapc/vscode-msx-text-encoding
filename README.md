@@ -27,6 +27,15 @@ Use **MSX Encoding: Open File with MSX Encoding** from the Command Palette or th
 ### Status bar
 When editing a file opened with MSX encoding, the status bar shows the active charset. Click it to switch to a different charset.
 
+### Character Map
+A 16×16 grid showing all 256 characters of the selected MSX charset. Use **MSX Encoding: Show MSX Character Map** or `Ctrl+Shift+M` (`Cmd+Shift+M` on macOS).
+
+- Choose any of the 8 supported MSX charsets.
+- Click cells to accumulate characters in a text field.
+- **Insert** button sends the text to your cursor in the active editor.
+- Hover over cells to see hex values and Unicode codepoints.
+- Graphic characters (0x00-0x1F) are highlighted with a blue tint.
+
 ## Escape mechanism (0x01)
 
 MSX uses byte `0x01` as an escape prefix for graphic characters in the `0x00-0x1F` VRAM range. The byte following the escape has a `+0x40` offset added:
