@@ -5,6 +5,13 @@ src/**
 tsconfig.json
 esbuild.js
 **/*.map
-assets/**
+**/*.d.ts
+**/*.d.ts.map
 assets_local/**
 .agents/**
+test.*
+dist/charsets/**
+dist/codec.*
+dist/commands.*
+dist/filesystem-provider.*
+dist/status-bar.*

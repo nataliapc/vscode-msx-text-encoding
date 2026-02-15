@@ -55,6 +55,22 @@ npm run watch      # Build in watch mode
 
 Press **F5** to launch the Extension Development Host for testing.
 
+## Packaging
+
+To generate a `.vsix` file for distribution:
+
+```bash
+npm run package
+```
+
+This creates `msx-text-encoding-<version>.vsix`. Install it in VS Code with:
+
+```bash
+code --install-extension msx-text-encoding-0.1.0.vsix
+```
+
+Or via the Command Palette: **Extensions: Install from VSIX...**
+
 ## References
 
 Character mappings are based on the [openMSX](https://github.com/openMSX/openMSX) emulator's authoritative `MSXVID*.TXT` mapping files from Unicode 13.0+ (Symbols for Legacy Computing block).
