@@ -48,6 +48,11 @@
         "command": "msx-encoding.convertFromUtf8",
         "title": "Convert UTF-8 → MSX Encoding",
         "category": "MSX Encoding"
+      },
+      {
+        "command": "msx-encoding.showCharacterMap",
+        "title": "Show MSX Character Map",
+        "category": "MSX Encoding"
       }
     ],
     "menus": {
@@ -72,6 +77,13 @@
         }
       ]
     },
+    "keybindings": [
+      {
+        "command": "msx-encoding.showCharacterMap",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m"
+      }
+    ],
     "configuration": {
       "title": "MSX Text Encoding",
       "properties": {
@@ -80,22 +92,22 @@
           "default": "msx-international",
           "enum": [
             "msx-international",
+            "msx-japanese",
             "msx-brazilian-br",
             "msx-brazilian-bg",
             "msx-brazilian-bh",
             "msx-arabic-ar",
             "msx-arabic-ae",
-            "msx-japanese",
             "msx-russian"
           ],
           "enumDescriptions": [
             "MSX International (default)",
+            "MSX Japanese",
             "MSX Brazilian (Gradiente Expert DDPlus / Sharp Hotbit 1.2)",
             "MSX Brazilian (Gradiente Expert XP-800)",
             "MSX Brazilian (Sharp Hotbit 1.1)",
             "MSX Arabic (Bawareth Perfect / Yamaha AX500)",
             "MSX Arabic (Al Alamiah AX-170)",
-            "MSX Japanese",
             "MSX Russian"
           ],
           "description": "Default MSX character set to use when opening files"

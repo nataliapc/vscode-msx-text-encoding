@@ -9,6 +9,7 @@ esbuild.js
 **/*.d.ts.map
 assets_local/**
 .agents/**
+dsk/**
 test.*
 dist/charsets/**
 dist/codec.*

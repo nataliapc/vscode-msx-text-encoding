@@ -17,13 +17,13 @@ export { MsxCharset } from './types';
  */
 export const MSX_CHARSETS: Record<string, MsxCharset> = {
     [msxInternational.id]: msxInternational,
+    [msxJapanese.id]: msxJapanese,
     [msxBrazilianBr.id]: msxBrazilianBr,
     [msxBrazilianBg.id]: msxBrazilianBg,
     [msxBrazilianBh.id]: msxBrazilianBh,
+    [msxRussian.id]: msxRussian,
     [msxArabicAr.id]: msxArabicAr,
     [msxArabicAe.id]: msxArabicAe,
-    [msxJapanese.id]: msxJapanese,
-    [msxRussian.id]: msxRussian,
 };
 
 /**

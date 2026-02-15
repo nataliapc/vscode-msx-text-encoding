@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import { getAllCharsets, getCharset, MsxCharset } from './charsets';
 import { decode, encode } from './codec';
 import { MsxFileSystemProvider } from './filesystem-provider';
+import { MsxCharacterMap } from './character-map';
 
 /**
  * QuickPick item for charset selection.
@@ -197,6 +198,22 @@ export function registerCommands(context: vscode.ExtensionContext): void {
             } catch (err) {
                 vscode.window.showErrorMessage(`Conversion failed: ${err}`);
             }
+        })
+    );
+
+    // ========================================================================
+    // Show MSX Character Map
+    // ========================================================================
+    const characterMap = new MsxCharacterMap(context);
+    context.subscriptions.push(
+        vscode.commands.registerCommand('msx-encoding.showCharacterMap', () => {
+            // If a msxenc:// file is active, use its charset; otherwise use default
+            const editor = vscode.window.activeTextEditor;
+            let charsetId: string | undefined;
+            if (editor && editor.document.uri.scheme === 'msxenc') {
+                charsetId = editor.document.uri.authority;
+            }
+            characterMap.show(charsetId);
         })
     );
 }
