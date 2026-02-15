@@ -3,8 +3,9 @@
   "displayName": "MSX Text Encoding",
   "description": "Adds MSX legacy text encoding support (International, Brazilian, Arabic, Japanese, Russian) to VS Code",
   "version": "0.1.0",
-  "publisher": "msxdev",
+  "publisher": "nataliapc",
   "license": "MIT",
+  "icon": "assets/icon.png",
   "engines": {
     "vscode": "^1.75.0"
   },

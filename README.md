@@ -29,10 +29,10 @@ When editing a file opened with MSX encoding, the status bar shows the active ch
 
 ## Escape mechanism (0x01)
 
-MSX uses byte `0x01` as an escape prefix for graphic characters in the `0x00-0x1F` range. These bytes are normally control codes, but when preceded by `0x01`, they represent displayable graphic characters (card suits, box drawings, kanji, etc.).
+MSX uses byte `0x01` as an escape prefix for graphic characters in the `0x00-0x1F` VRAM range. The byte following the escape has a `+0x40` offset added:
 
-- **Decoding**: `0x01` + byte → graphic character from the charset table
-- **Encoding**: graphic characters that map to `0x00-0x1F` → `0x01` + byte
+- **Decoding**: `0x01` + byte → graphic character at position `byte - 0x40` (e.g., `0x01 0x54` → position `0x14` = ├)
+- **Encoding**: graphic characters that map to `0x00-0x1F` → `0x01` + `(byte + 0x40)`
 - Without the escape prefix, bytes `0x00-0x1F` are treated as standard control codes (TAB, LF, CR, etc.)
 
 ## Arabic charset (simplified)

@@ -6,12 +6,15 @@ import { MsxCharset } from './charsets';
  * Handles encoding/decoding between MSX byte sequences and Unicode text.
  * 
  * Escape mechanism (0x01):
- * - In MSX files, byte 0x01 acts as an escape prefix for graphic characters.
- * - 0x01 followed by byte N → display the graphic character at position N (from decodeTable).
- * - Without 0x01 prefix, bytes 0x00-0x1F are treated as control codes (passed through as-is).
+ * - In MSX interchange format, byte 0x01 acts as an escape prefix for
+ *   graphic characters in the 0x00-0x1F VRAM range.
+ * - The byte following 0x01 has 0x40 added as offset:
+ *   0x01 0x4N → graphic character at VRAM position N (0x4N - 0x40 = 0x0N).
+ *   Example: 0x01 0x54 → position 0x14 = ├
+ * - Without 0x01 prefix, bytes 0x00-0x1F are treated as control codes.
  * 
  * Encoding direction:
- * - Unicode graphic chars that map to bytes 0x00-0x1F → emit [0x01, byte]
+ * - Unicode graphic chars that map to bytes 0x00-0x1F → emit [0x01, byte + 0x40]
  * - Unicode chars that map to bytes 0x20-0xFF → emit [byte]
  * - Common control codes (TAB, LF, CR) → emit as-is
  * - Unknown characters → emit 0x3F ('?')
@@ -87,12 +90,19 @@ export function decode(data: Uint8Array, charset: MsxCharset): string {
         const byte = data[i];
 
         if (byte === ESCAPE_BYTE && i + 1 < data.length) {
-            // Escape sequence: 0x01 + next byte → graphic character
+            // Escape sequence: 0x01 + (charPos + 0x40) → graphic character
+            // Subtract 0x40 offset to get the VRAM position (0x00-0x1F)
             const nextByte = data[i + 1];
-            const char = charset.decodeTable[nextByte];
-            if (char && char !== '\uFFFD') {
-                result.push(char);
+            const charPos = nextByte - 0x40;
+            if (charPos >= 0x00 && charPos <= 0x1F) {
+                const char = charset.decodeTable[charPos];
+                if (char && char !== '\uFFFD') {
+                    result.push(char);
+                } else {
+                    result.push('\uFFFD');
+                }
             } else {
+                // Invalid escape sequence — emit replacement
                 result.push('\uFFFD');
             }
             i += 2;
@@ -150,11 +160,11 @@ export function encode(text: string, charset: MsxCharset): Uint8Array {
             continue;
         }
 
-        // Check graphic chars map (0x00-0x1F, needs escape prefix)
+        // Check graphic chars map (0x00-0x1F, needs escape prefix + 0x40 offset)
         const graphicByte = graphicMap.get(char);
         if (graphicByte !== undefined) {
             result.push(ESCAPE_BYTE);
-            result.push(graphicByte);
+            result.push(graphicByte + 0x40);
             continue;
         }
 

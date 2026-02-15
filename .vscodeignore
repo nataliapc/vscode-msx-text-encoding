@@ -6,4 +6,5 @@ tsconfig.json
 esbuild.js
 **/*.map
 assets/**
+assets_local/**
 .agents/**
